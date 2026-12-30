@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key><string>MenuHive Host</string>
+  <key>CFBundleDisplayName</key><string>MenuHive 右键扩展</string>
+  <key>CFBundleIdentifier</key><string>com.gongminghua.superrightclick.host</string>
+  <key>CFBundleExecutable</key><string>SuperRightClickHost</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>1.0.0</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>LSMinimumSystemVersion</key><string>11.0</string>
+  <key>LSUIElement</key><true/>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>CFBundleURLTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleURLName</key><string>com.gongminghua.superrightclick.host</string>
+      <key>CFBundleURLSchemes</key><array><string>srchost</string></array>
+    </dict>
+  </array>
+  <key>DTPlatformName</key><string>macosx</string>
+  <key>DTPlatformVersion</key><string>14.0</string>
+  <key>DTSDKName</key><string>macosx14.0</string>
+  <key>DTSDKBuild</key><string>23A344</string>
+  <key>CFBundleSupportedPlatforms</key><array><string>MacOSX</string></array>
+  <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+</dict>
+</plist>

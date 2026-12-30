@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "showInContextMenu": true,
+  "newFileMenuTitle": "新建文件",
+  "newFileEnabled": true,
+  "templates": [
+    {
+      "id": "txt",
+      "label": "TXT",
+      "ext": "txt",
+      "builtin": "txt.txt",
+      "content": "",
+      "enabled": true
+    },
+    {
+      "id": "rtf",
+      "label": "RTF",
+      "ext": "rtf",
+      "builtin": "rtf.rtf",
+      "enabled": true
+    },
+    {
+      "id": "xml",
+      "label": "XML",
+      "ext": "xml",
+      "builtin": "xml.xml",
+      "enabled": true
+    },
+    {
+      "id": "docx",
+      "label": "Word",
+      "ext": "docx",
+      "builtin": "docx.docx",
+      "enabled": true
+    },
+    {
+      "id": "xlsx",
+      "label": "Excel",
+      "ext": "xlsx",
+      "builtin": "xlsx.xlsx",
+      "enabled": true
+    },
+    {
+      "id": "pptx",
+      "label": "PPT",
+      "ext": "pptx",
+      "builtin": "pptx.pptx",
+      "enabled": true
+    },
+    {
+      "id": "wps-doc",
+      "label": "WPS 文字",
+      "ext": "docx",
+      "enabled": false
+    },
+    {
+      "id": "pages",
+      "label": "Pages",
+      "ext": "pages",
+      "enabled": false
+    },
+    {
+      "id": "numbers",
+      "label": "Numbers",
+      "ext": "numbers",
+      "enabled": false
+    },
+    {
+      "id": "keynote",
+      "label": "Keynote",
+      "ext": "keynote",
+      "enabled": false
+    },
+    {
+      "id": "ai",
+      "label": "Ai",
+      "ext": "ai",
+      "enabled": false
+    },
+    {
+      "id": "psd",
+      "label": "PSD",
+      "ext": "psd",
+      "enabled": false
+    },
+    {
+      "id": "md",
+      "label": "Markdown",
+      "ext": "md",
+      "builtin": "md.md",
+      "enabled": true
+    }
+  ],
+  "editors": [
+    {
+      "id": "vscode",
+      "label": "VSCode",
+      "appName": "Visual Studio Code",
+      "bundlePath": "/Applications/Visual Studio Code.app",
+      "args": [
+        "{path}"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "idea",
+      "label": "IntelliJ IDEA",
+      "appName": "IntelliJ IDEA",
+      "bundlePath": "/Applications/IntelliJ IDEA.app",
+      "args": [
+        "{path}"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "hbuilderx",
+      "label": "HBuilderX",
+      "appName": "HBuilderX",
+      "bundlePath": "/Applications/HBuilderX.app",
+      "args": [
+        "{path}"
+      ],
+      "enabled": true
+    }
+  ],
+  "terminals": [
+    {
+      "id": "terminal",
+      "label": "终端",
+      "appName": "Terminal",
+      "bundlePath": "/System/Applications/Utilities/Terminal.app",
+      "args": [
+        "{path}"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "iterm",
+      "label": "iTerm2",
+      "appName": "iTerm",
+      "bundlePath": "/Applications/iTerm.app",
+      "args": [
+        "{path}"
+      ],
+      "enabled": true
+    }
+  ],
+  "folders": [
+    {
+      "id": "~/Desktop",
+      "label": "桌面",
+      "enabled": true
+    },
+    {
+      "id": "~/Downloads",
+      "label": "下载",
+      "enabled": true
+    },
+    {
+      "id": "~/Documents",
+      "label": "文稿",
+      "enabled": true
+    },
+    {
+      "id": "~/Library/Application Support/SuperRightClick",
+      "label": "配置目录",
+      "enabled": true
+    }
+  ],
+  "extras": {
+    "copyPath": true,
+    "openInTerminalHere": true,
+    "hideAllFiles": true,
+    "ishot": false,
+    "showExtensionMenu": true
+  }
+}

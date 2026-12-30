@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+generated-images/
+*.iconset/
+.DS_Store
+
+# WorkBuddy 本地项目数据（记忆/日志）
+.workbuddy/
+
+# DMG 背景图由 scripts/gen_dmg_bg.py 生成
+resources/dmg/

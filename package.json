@@ -1,0 +1,22 @@
+{
+  "name": "menu-hive",
+  "productName": "MenuHive",
+  "version": "1.0.0",
+  "description": "macOS 右键增强：新建文件、用编辑器打开、拷贝路径、显示隐藏文件",
+  "main": "src/main/main.js",
+  "author": "gongminghua",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "env -u ELECTRON_RUN_AS_NODE -u NODE_OPTIONS electron .",
+    "build:ext": "bash native/build.sh",
+    "package": "bash scripts/package.sh",
+    "install:app": "bash scripts/install.sh",
+    "test": "node test/smoke.js",
+    "dmg": "bash scripts/make-dmg.sh",
+    "dmg:pretty": "bash scripts/make-dmg-pretty.sh"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Finder Sync 扩展必须沙箱化，否则 pkd 直接拒绝登记（表现为设置里看不到扩展） -->
+  <key>com.apple.security.app-sandbox</key>
+  <true/>
+
+  <!-- 注意：不要加 com.apple.application-identifier / com.apple.developer.team-identifier。
+       它们属于受限授权，需要描述文件（provisioning profile）背书；手工签名时带上会被
+       Finder 判为无效授权，报 "Unable to acquire process assertion" 然后 kill 掉插件。 -->
+
+  <key>com.apple.security.files.user-selected.read-write</key>
+  <true/>
+
+  <!-- 需要读写家目录下的任意位置：读配置、拷贝模板、在桌面/文稿等处创建文件 -->
+  <key>com.apple.security.temporary-exception.files.home-relative-path.read-write</key>
+  <array>
+    <string>/</string>
+  </array>
+
+  <!-- 外接磁盘与临时目录 -->
+  <key>com.apple.security.temporary-exception.files.absolute-path.read-write</key>
+  <array>
+    <string>/Volumes/</string>
+    <string>/private/tmp/</string>
+    <string>/tmp/</string>
+  </array>
+</dict>
+</plist>

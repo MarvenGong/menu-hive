@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline';" />
+  <title>MenuHive</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <div class="titlebar"></div>
+  <div class="layout">
+    <nav class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">⤴</div>
+        <div>
+          <div class="brand-name">MenuHive</div>
+          <div class="brand-sub">macOS 右键增强</div>
+        </div>
+      </div>
+      <div class="nav-title">扩展</div>
+      <button class="nav-item active" data-section="general"><span>◉</span>通用与状态</button>
+      <button class="nav-item" data-section="templates"><span>▤</span>新建文件类型</button>
+      <div class="nav-title">菜单项</div>
+      <button class="nav-item" data-section="editors"><span>⌘</span>编辑器</button>
+      <button class="nav-item" data-section="terminals"><span>▷</span>终端</button>
+      <button class="nav-item" data-section="folders"><span>◈</span>常用目录</button>
+      <div class="nav-title">其他</div>
+      <button class="nav-item" data-section="about"><span>ⓘ</span>关于</button>
+    </nav>
+
+    <main class="content" id="content">
+      <!-- 通用与状态 -->
+      <section class="pane" id="pane-general">
+        <h1>通用与状态</h1>
+        <p class="lead">右键菜单由 macOS 原生的 Finder 扩展提供。扩展由系统在后台托管，<b>不需要主程序常驻运行</b>，关掉本窗口后右键功能仍然可用。</p>
+
+        <div class="card status-card" id="status-card">
+          <div class="status-row">
+            <div class="status-dot" id="status-dot"></div>
+            <div class="status-text">
+              <div class="status-title" id="status-title">正在检测…</div>
+              <div class="status-desc" id="status-desc"></div>
+            </div>
+            <button class="btn" id="btn-refresh">重新检测</button>
+          </div>
+          <div class="status-actions">
+            <button class="btn primary" id="btn-install">安装 / 重新注册扩展</button>
+            <button class="btn" id="btn-open-settings">打开系统扩展设置</button>
+            <button class="btn" id="btn-restart-finder">重启 Finder</button>
+          </div>
+          <div class="hint" id="status-hint"></div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div>
+              <div class="row-title">顶层菜单标题</div>
+              <div class="row-desc">右键菜单里「新建文件」这一项的显示文字</div>
+            </div>
+            <input class="input" id="menu-title" maxlength="20" />
+          </div>
+          <div class="divider"></div>
+          <div class="row">
+            <div>
+              <div class="row-title">在右键菜单中显示</div>
+              <div class="row-desc">关闭后不向 Finder 注入任何菜单项</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="show-in-menu" /><span></span></label>
+          </div>
+          <div class="divider"></div>
+          <div class="row">
+            <div><div class="row-title">拷贝路径</div><div class="row-desc">选中文件时拷贝其绝对路径，空白处拷贝当前目录</div></div>
+            <label class="switch"><input type="checkbox" id="ex-copy" /><span></span></label>
+          </div>
+          <div class="divider"></div>
+          <div class="row">
+            <div><div class="row-title">显示 / 隐藏所有文件</div><div class="row-desc">一键切换 Finder 的隐藏文件显示</div></div>
+            <label class="switch"><input type="checkbox" id="ex-hide" /><span></span></label>
+          </div>
+          <div class="divider"></div>
+          <div class="row">
+            <div><div class="row-title">「进入终端」子菜单</div><div class="row-desc">在当前目录打开终端</div></div>
+            <label class="switch"><input type="checkbox" id="ex-terminal" /><span></span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 新建文件类型 -->
+      <section class="pane hidden" id="pane-templates">
+        <h1>新建文件类型</h1>
+        <p class="lead">每种类型对应模板目录里的一个文件。想新增格式（Pages / PSD / Ai…）就把任意同格式文件丢进模板目录，它会自动出现在这里。</p>
+        <div class="toolbar">
+          <button class="btn primary" id="btn-open-tpl">打开模板目录</button>
+          <button class="btn" id="btn-import-tpl">导入模板文件…</button>
+          <button class="btn" id="btn-add-custom">＋ 自定义类型</button>
+        </div>
+        <div class="card list" id="tpl-list"></div>
+      </section>
+
+      <!-- 编辑器 -->
+      <section class="pane hidden" id="pane-editors">
+        <h1>编辑器</h1>
+        <p class="lead">在目录或文件夹上右键，可直接用这些编辑器打开当前目录。列表只显示本机实际安装的应用。</p>
+        <div class="toolbar">
+          <button class="btn" id="btn-detect-editors">自动发现已安装应用</button>
+          <button class="btn" id="btn-add-editor">＋ 手动添加</button>
+        </div>
+        <div class="card list" id="editor-list"></div>
+      </section>
+
+      <!-- 终端 -->
+      <section class="pane hidden" id="pane-terminals">
+        <h1>终端</h1>
+        <p class="lead">配置「进入终端」子菜单里可选的终端应用。</p>
+        <div class="toolbar">
+          <button class="btn" id="btn-detect-terminals">自动发现已安装终端</button>
+          <button class="btn" id="btn-add-terminal">＋ 手动添加</button>
+        </div>
+        <div class="card list" id="terminal-list"></div>
+      </section>
+
+      <!-- 常用目录 -->
+      <section class="pane hidden" id="pane-folders">
+        <h1>常用目录</h1>
+        <p class="lead">右键菜单里的「常用目录」可以快速跳转。使用 ~ 表示用户主目录。</p>
+        <div class="toolbar">
+          <button class="btn" id="btn-add-folder">＋ 添加目录</button>
+        </div>
+        <div class="card list" id="folder-list"></div>
+      </section>
+
+      <!-- 关于 -->
+      <section class="pane hidden" id="pane-about">
+        <h1>关于</h1>
+        <div class="card">
+          <div class="row"><div><div class="row-title">应用</div></div><div class="mono">MenuHive 1.0.0</div></div>
+          <div class="divider"></div>
+          <div class="row"><div><div class="row-title">配置文件</div><div class="row-desc">主程序与 Finder 扩展共享此文件</div></div><div class="mono small" id="path-config"></div></div>
+          <div class="divider"></div>
+          <div class="row"><div><div class="row-title">模板目录</div></div><div class="mono small" id="path-templates"></div></div>
+          <div class="divider"></div>
+          <div class="row"><div><div class="row-title">宿主程序</div><div class="row-desc">承载 Finder 扩展，可常驻后台</div></div><div class="mono small" id="path-host"></div></div>
+        </div>
+        <div class="card">
+          <div class="row"><div><div class="row-title">打开配置目录</div><div class="row-desc">手工编辑 config.json（高级）</div></div><button class="btn" id="btn-open-support">在 Finder 中显示</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="settings.js"></script>
+</body>
+</html>

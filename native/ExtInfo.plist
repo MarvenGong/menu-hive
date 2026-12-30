@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+  <key>CFBundleDisplayName</key><string>MenuHive 右键扩展</string>
+  <key>CFBundleExecutable</key><string>SuperRightClickExtension</string>
+  <key>CFBundleIdentifier</key><string>com.gongminghua.superrightclick.host.extension</string>
+  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+  <key>CFBundleName</key><string>SuperRightClickExtension</string>
+  <key>CFBundlePackageType</key><string>XPC!</string>
+  <key>CFBundleShortVersionString</key><string>1.0.0</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleSupportedPlatforms</key><array><string>MacOSX</string></array>
+  <key>DTPlatformName</key><string>macosx</string>
+  <key>DTPlatformVersion</key><string>14.0</string>
+  <key>DTSDKName</key><string>macosx14.0</string>
+  <key>DTSDKBuild</key><string>23A344</string>
+  <key>DTXcode</key><string>1600</string>
+  <key>DTXcodeBuild</key><string>16A242d</string>
+  <key>DTCompiler</key><string>com.apple.compilers.llvm.clang.1_0</string>
+  <key>LSMinimumSystemVersion</key><string>11.0</string>
+  <key>LSUIElement</key><true/>
+  <key>NSPrincipalClass</key><string>NSApplication</string>
+  <key>NSExtension</key>
+  <dict>
+    <key>NSExtensionAttributes</key>
+    <dict/>
+    <key>NSExtensionPointIdentifier</key><string>com.apple.FinderSync</string>
+    <key>NSExtensionPrincipalClass</key><string>SuperRightClickSync</string>
+  </dict>
+  <key>NSDesktopFolderUsageDescription</key><string>MenuHive 需要在桌面创建文件和文件夹</string>
+  <key>NSDocumentsFolderUsageDescription</key><string>MenuHive 需要在文稿目录创建文件</string>
+  <key>NSDownloadsFolderUsageDescription</key><string>MenuHive 需要在下载目录创建文件</string>
+  <key>NSRemovableVolumesUsageDescription</key><string>MenuHive 需要在外接磁盘创建文件</string>
+  <key>NSAppleEventsUsageDescription</key><string>MenuHive 需要控制 Finder 刷新目录显示</string>
+</dict>
+</plist>
