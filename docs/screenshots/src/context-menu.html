@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>context-menu demo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1100px; height: 680px; overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro SC", "PingFang SC", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: linear-gradient(130deg, #4f6ef7 0%, #7a63f3 38%, #41b6f6 78%, #67e2c6 100%);
+    position: relative;
+  }
+
+  /* ── Finder 窗口 ── */
+  .win {
+    position: absolute; left: 46px; top: 34px; width: 1008px; height: 612px;
+    background: #fff; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 28px 70px rgba(10, 16, 40, .38), 0 4px 14px rgba(10, 16, 40, .22);
+    display: flex; flex-direction: column;
+  }
+  .titlebar {
+    height: 40px; flex: 0 0 40px; display: flex; align-items: center; gap: 8px;
+    padding: 0 14px; background: #f3f3f5; border-bottom: 1px solid rgba(0,0,0,.06);
+  }
+  .light { width: 12px; height: 12px; border-radius: 50%; }
+  .l1 { background: #ff5f57; } .l2 { background: #febc2e; } .l3 { background: #28c840; }
+  .nav-arrows { margin-left: 14px; display: flex; gap: 14px; color: #9a9aa0; font-size: 17px; font-weight: 500; }
+  .win-title { flex: 1; text-align: center; font-size: 13px; font-weight: 600; color: #2c2c2e; margin-right: 110px; }
+
+  .body { flex: 1; display: flex; min-height: 0; }
+  .side {
+    width: 190px; flex: 0 0 190px; background: #ececef; border-right: 1px solid rgba(0,0,0,.06);
+    padding: 14px 10px;
+  }
+  .side-title { font-size: 10.5px; font-weight: 600; color: #98989d; padding: 6px 8px 8px; letter-spacing: .03em; }
+  .side-item {
+    display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px;
+    font-size: 12.5px; color: #1d1d1f;
+  }
+  .side-item .ic { width: 16px; text-align: center; color: #4a90ff; font-size: 12px; }
+  .side-item.on { background: #d9d9de; font-weight: 500; }
+
+  .main { flex: 1; padding: 14px 22px; position: relative; background: #fff; }
+  .crumb { font-size: 11.5px; color: #98989d; margin-bottom: 16px; display: flex; align-items: center; gap: 6px; }
+  .crumb b { color: #1d1d1f; font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px 8px; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .item .name { font-size: 11.5px; color: #1d1d1f; text-align: center; padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+  .item.sel .name { background: #0a6cff; color: #fff; }
+
+  /* 文件夹图标 */
+  .folder {
+    width: 58px; height: 46px; border-radius: 5px 5px 6px 6px; position: relative;
+    background: linear-gradient(180deg, #a9d5ff 0%, #6fb4f9 100%);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.06), 0 2px 3px rgba(0,0,0,.12);
+  }
+  .folder::before {
+    content: ""; position: absolute; left: 0; top: -7px; width: 24px; height: 10px;
+    background: #8fc6ff; border-radius: 4px 4px 0 0;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.05);
+  }
+  .folder::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 8px; bottom: 0;
+    background: linear-gradient(180deg, #b7dcff 0%, #7abcfb 100%);
+    border-radius: 0 0 6px 6px; opacity: .85;
+  }
+
+  /* 文件图标 */
+  .file {
+    width: 44px; height: 54px; border-radius: 3px; position: relative;
+    background: #fff; border: 1px solid #d7d7dc;
+    box-shadow: 0 2px 3px rgba(0,0,0,.10);
+  }
+  .file::before {
+    content: ""; position: absolute; right: -1px; top: -1px;
+    border-left: 12px solid transparent; border-top: 12px solid #e6e6ea;
+  }
+  .file .tag {
+    position: absolute; left: 4px; bottom: 6px; font-size: 8.5px; font-weight: 700;
+    letter-spacing: .02em; padding: 1px 3px; border-radius: 2px; color: #fff; font-family: "SF Mono", Menlo, monospace;
+  }
+  .tag-txt { background: #8e8e93; } .tag-md { background: #5b6b7f; }
+  .tag-json { background: #e0a800; } .tag-doc { background: #2b7de9; }
+  .tag-xls { background: #22a06b; }
+
+  /* ── 右键菜单 ── */
+  .menu {
+    position: absolute; z-index: 20; min-width: 204px;
+    background: rgba(248, 248, 248, .96);
+    border: 1px solid rgba(0, 0, 0, .08); border-radius: 10px;
+    padding: 5px 5px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .26), 0 2px 8px rgba(0, 0, 0, .12);
+    backdrop-filter: blur(30px) saturate(180%);
+  }
+  .mi {
+    display: flex; align-items: center; gap: 8px; height: 25px; padding: 0 8px 0 6px;
+    border-radius: 5px; font-size: 13px; color: #1d1d1f; white-space: nowrap; position: relative;
+  }
+  .mi .gap { width: 16px; flex: 0 0 16px; display: flex; justify-content: center; }
+  .mi .txt { flex: 1; }
+  .mi .arrow { color: #6e6e73; font-size: 12px; margin-left: 14px; }
+  .mi.on { background: #0a6cff; color: #fff; }
+  .mi.on .arrow { color: rgba(255,255,255,.9); }
+  .sep { height: 1px; background: rgba(0,0,0,.09); margin: 5px 8px; }
+
+  /* 简单 SVG 图标 */
+  .ico-svg { width: 15px; height: 15px; display: block; }
+  .mi.on .ico-svg * { stroke: #fff; }
+  .mi.on .ico-svg .fill { fill: #fff; }
+</style>
+</head>
+<body>
+  <div class="win">
+    <div class="titlebar">
+      <span class="light l1"></span><span class="light l2"></span><span class="light l3"></span>
+      <div class="nav-arrows"><span>‹</span><span>›</span></div>
+      <div class="win-title">menu-hive</div>
+    </div>
+    <div class="body">
+      <div class="side">
+        <div class="side-title">个人收藏</div>
+        <div class="side-item"><span class="ic">▤</span>桌面</div>
+        <div class="side-item"><span class="ic">▽</span>下载</div>
+        <div class="side-item"><span class="ic">▤</span>文稿</div>
+        <div class="side-item on"><span class="ic">◆</span>menu-hive</div>
+        <div class="side-title" style="margin-top:10px">位置</div>
+        <div class="side-item"><span class="ic">▣</span>iCloud 云盘</div>
+        <div class="side-item"><span class="ic">▢</span>应用程序</div>
+      </div>
+      <div class="main">
+        <div class="crumb">个人收藏 <span>›</span> <b>menu-hive</b></div>
+        <div class="grid">
+          <div class="item"><div class="folder"></div><div class="name">src</div></div>
+          <div class="item"><div class="folder"></div><div class="name">resources</div></div>
+          <div class="item"><div class="folder"></div><div class="name">scripts</div></div>
+          <div class="item sel"><div class="file"><span class="tag tag-md">MD</span></div><div class="name">README.md</div></div>
+          <div class="item"><div class="file"><span class="tag tag-json">JSON</span></div><div class="name">package.json</div></div>
+          <div class="item"><div class="file"><span class="tag tag-txt">TXT</span></div><div class="name">未命名.txt</div></div>
+          <div class="item"><div class="file"><span class="tag tag-doc">DOCX</span></div><div class="name">需求文档.docx</div></div>
+          <div class="item"><div class="file"><span class="tag tag-xls">XLSX</span></div><div class="name">排期.xlsx</div></div>
+        </div>
+
+        <!-- 右键菜单：在空白处右键 -->
+        <div class="menu" style="left: 398px; top: 300px; width: 212px;">
+          <div class="mi on">
+            <span class="gap"><svg class="ico-svg" viewBox="0 0 16 16" fill="none" stroke="#4a90ff" stroke-width="1.3"><path d="M1.8 4.2c0-.7.5-1.2 1.2-1.2h3l1.4 1.4h6c.7 0 1.2.5 1.2 1.2v6.2c0 .7-.5 1.2-1.2 1.2H3c-.7 0-1.2-.5-1.2-1.2V4.2z"/></svg></span>
+            <span class="txt">新建文件</span><span class="arrow">›</span>
+          </div>
+          <div class="mi">
+            <span class="gap"><svg class="ico-svg" viewBox="0 0 16 16" fill="none" stroke="#4a90ff" stroke-width="1.3"><path d="M1.8 4.2c0-.7.5-1.2 1.2-1.2h3l1.4 1.4h6c.7 0 1.2.5 1.2 1.2v6.2c0 .7-.5 1.2-1.2 1.2H3c-.7 0-1.2-.5-1.2-1.2V4.2z"/></svg></span>
+            <span class="txt">常用目录</span><span class="arrow">›</span>
+          </div>
+          <div class="sep"></div>
+          <div class="mi"><span class="gap"></span><span class="txt">拷贝当前目录路径</span></div>
+          <div class="mi"><span class="gap"></span><span class="txt">显示所有文件</span></div>
+          <div class="sep"></div>
+          <div class="mi">
+            <span class="gap"><svg class="ico-svg" viewBox="0 0 16 16" fill="none" stroke="#2c2c2e" stroke-width="1.3"><rect x="1.6" y="2.6" width="12.8" height="10.8" rx="1.8"/><path d="M4.6 6.4l2.2 1.8-2.2 1.8M8.4 10.2h3"/></svg></span>
+            <span class="txt">进入终端</span><span class="arrow">›</span>
+          </div>
+          <div class="mi"><span class="gap"></span><span class="txt">进入 VSCode</span></div>
+          <div class="mi"><span class="gap"></span><span class="txt">进入 IntelliJ IDEA</span></div>
+          <div class="mi"><span class="gap"></span><span class="txt">进入 HBuilderX</span></div>
+        </div>
+
+        <!-- 新建文件子菜单 -->
+        <div class="menu" style="left: 602px; top: 294px; width: 198px;">
+          <div class="mi"><span class="gap"></span><span class="txt">通过窗口创建文件…</span></div>
+          <div class="sep"></div>
+          <div class="mi"><span class="gap"></span><span class="txt">TXT</span></div>
+          <div class="mi"><span class="gap"></span><span class="txt">RTF</span></div>
+          <div class="mi"><span class="gap"></span><span class="txt">XML</span></div>
+          <div class="mi"><span class="gap"></span><span class="txt">Word</span></div>
+          <div class="mi"><span class="gap"></span><span class="txt">Excel</span></div>
+          <div class="mi"><span class="gap"></span><span class="txt">PPT</span></div>
+          <div class="mi"><span class="gap"></span><span class="txt">Markdown</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

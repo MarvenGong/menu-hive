@@ -6,6 +6,19 @@ macOS 右键增强工具——把常用工具收进右键「蜂巢」。补上 W
 
 ---
 
+## 下载
+
+| 安装包 | 说明 | 大小 |
+| --- | --- | --- |
+| [**MenuHive-1.0.0.dmg**](https://github.com/MarvenGong/menu-hive/releases/download/v1.0.0/MenuHive-1.0.0.dmg) | 美化版（推荐）：带拖拽引导背景图与窗口布局 | 109 MB |
+| [MenuHive-1.0.0-plain.dmg](https://github.com/MarvenGong/menu-hive/releases/download/v1.0.0/MenuHive-1.0.0-plain.dmg) | 朴素版：普通 DMG 镜像 | 108 MB |
+
+> 全部版本与更新记录见 [Releases](https://github.com/MarvenGong/menu-hive/releases)。
+
+**安装**：挂载 DMG → 把 `MenuHive` 拖进 Applications → 首次打开若提示「无法验证开发者」，右键图标选「打开」→ 到「系统设置 → 通用 → 登录项与扩展 → 访达」勾选 **MenuHive 右键扩展**。
+
+---
+
 ## 架构
 
 Finder 右键菜单在 macOS 上只有原生扩展能提供，Electron 无法直接生成 `.appex`。因此采用「原生扩展 + Electron 主程序」组合：
@@ -45,6 +58,34 @@ MenuHive.app
 | **进入 XXX 编辑器** | 在当前目录用 VSCode / IDEA / HBuilderX 打开 |
 
 新增格式、编辑器、目录都在设置界面里点选，无需改代码。
+
+---
+
+## 功能截图
+
+### 右键菜单总览
+
+![右键菜单](docs/screenshots/context-menu.png)
+
+在访达任意目录空白处右键：**新建文件**（含子菜单与「通过窗口创建文件…」）、**常用目录**、**拷贝当前目录路径**、**显示/隐藏所有文件**、**进入终端**、**进入 VSCode / IntelliJ IDEA / HBuilderX** 都在一屏之内，无需打开任何主窗口。
+
+### 新建文件窗口
+
+![新建文件窗口](docs/screenshots/new-file-window.png)
+
+右键「新建文件 → 通过窗口创建文件…」打开：填文件名、切换目标目录、选类型（TXT / RTF / XML / Word / Excel / PPT / Markdown…），一步创建。
+
+### 设置界面
+
+![设置界面](docs/screenshots/settings.png)
+
+主程序只负责配置，扩展负责执行：
+
+- 扩展状态一目了然，支持一键重新注册扩展、重启 Finder
+- 菜单项、新建文件类型、编辑器、终端、常用目录全部可视化开关
+- 关掉设置窗口后右键功能照常可用（扩展由系统后台托管）
+
+> 截图由 `npm run shots` 用 Electron 离屏渲染 `docs/screenshots/src/*.html` 生成，可复现。
 
 ---
 
@@ -89,6 +130,7 @@ src/main/
 src/renderer/                 设置界面 + 新建文件窗口
 resources/templates/          内置模板（docx/xlsx/pptx 为真实合法 OOXML）
 scripts/                      打包与安装脚本
+docs/screenshots/             README 功能截图（src/ 为离屏渲染用的复刻页面）
 ```
 
 ---

@@ -14,7 +14,8 @@
     "install:app": "bash scripts/install.sh",
     "test": "node test/smoke.js",
     "dmg": "bash scripts/make-dmg.sh",
-    "dmg:pretty": "bash scripts/make-dmg-pretty.sh"
+    "dmg:pretty": "bash scripts/make-dmg-pretty.sh",
+    "shots": "env -u ELECTRON_RUN_AS_NODE -u NODE_OPTIONS electron --no-sandbox --disable-gpu scripts/gen_readme_shots.js"
   },
   "devDependencies": {
     "electron": "^33.0.0"
